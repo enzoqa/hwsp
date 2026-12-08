@@ -1,0 +1,16 @@
+{
+  "name": "procedural-3d-video-starter",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "serve": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "26.0.0",
+    "three": "0.187.0"
+  }
+}
