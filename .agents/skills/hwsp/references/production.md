@@ -2,7 +2,7 @@
 
 ## Start a project and render the sample
 
-The starter has a two-second vertical Three.js scene, a small character with a moving gaze, and a frame exporter. It needs Node.js 22.12 or newer, Chrome or Chromium, Python 3 for the preview server, and FFmpeg on PATH. Use an installed browser compatible with the Puppeteer version.
+The starter has a two-second vertical Three.js scene, a small character with a moving gaze, and a frame exporter. It needs Node.js 22.12 or newer, Chrome or Chromium, Python 3 for the preview server, and FFmpeg plus ffprobe on PATH. Use an installed browser compatible with the Puppeteer version.
 
 Copy `assets/starter/` from the skill into a separate project folder. From that folder, install the pinned dependencies and start the loopback preview server.
 
@@ -18,9 +18,11 @@ export CHROME_BIN="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 npm run render -- http://127.0.0.1:4173 ./sample.mp4
 ```
 
-To add the mixed audio track, append its local path after the output path. The exporter pads a short mix with silence and cuts a longer mix to the video runtime. It preserves an existing output file.
+To add the mixed audio track, append its local path after the output path. The exporter pads a short mix with silence and cuts a longer mix to the video runtime. Choose an existing output directory on a filesystem that supports hard links. The exporter checks the completed MP4 and publishes it atomically, preserving any existing output.
 
-Default capture takes a screenshot of each visible frame and pipes PNGs to FFmpeg. For a canvas that already contains the title, captions and overlays, prefix the render command with `VIDEO_CAPTURE=webcodecs` to encode H.264 in Chrome and mux with FFmpeg. This mode requires the installed Chrome to support the requested frame size and frame rate and needs no separate FFmpeg video encode. For a WebGL capture canvas, initialize its context with `preserveDrawingBuffer: true` so the back buffer survives browser compositing. If it reports an unsupported encoder or a browser encoding error, rerun with the default capture. The included example uses 24 fps and an even frame size.
+Default capture takes a screenshot of each visible frame and pipes PNGs to FFmpeg. For a canvas that already contains the title, captions and overlays, prefix the render command with `VIDEO_CAPTURE=webcodecs` to encode H.264 in Chrome and mux with FFmpeg. This mode requires the installed Chrome to support the requested frame size and frame rate and needs no separate FFmpeg video encode. For a WebGL capture canvas, initialize its context with `preserveDrawingBuffer: true` so the back buffer survives browser compositing. If it reports an unsupported encoder or a browser encoding error, rerun with the default capture. Use even dimensions for either mode. The included example uses 24 fps.
+
+To reproduce the original fast path with titles and captions, create an `OffscreenCanvas(width, height)` and set `window.film.canvas` to it. Inside `renderAt(t)`, draw the Three.js scene, copy its WebGL canvas into the offscreen canvas with `drawImage`, then draw the grade, title and subtitle for time `t` on its 2D context. The exporter will encode that complete frame. Keep the screenshot mode for compositions that show their titles or subtitles in the page DOM.
 
 ## Make one shot seekable
 
@@ -55,6 +57,31 @@ For live preview, advance the same function from a playback clock. Pause that cl
 ## Dialogue, ambience and lip motion
 
 For local Mandarin synthesis, Sherpa-ONNX can run Kokoro's multilingual model. Check the installed model package and its documented Chinese speaker IDs. Its files include the model, voice embeddings, token vocabulary, Chinese lexicon and dictionary, and normalization rules. Generate one WAV for each line. Use a supplied recording when the user requests a real performance. Keep a speaker's voice settings consistent across lines.
+
+For the [`kokoro-multi-lang-v1_0` model package](https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_0.html) used in this workflow, install `sherpa-onnx` and `soundfile` in a project environment and point this example at the extracted model directory. Check the metadata before reusing a speaker ID with a different model bundle.
+
+```python
+from pathlib import Path
+import sherpa_onnx as so
+import soundfile as sf
+
+root = Path("kokoro-multi-lang-v1_0")
+voice = so.OfflineTtsKokoroModelConfig(
+    model=str(root / "model.onnx"),
+    voices=str(root / "voices.bin"),
+    tokens=str(root / "tokens.txt"),
+    lexicon=",".join(str(root / f"lexicon-{lang}.txt") for lang in ("us-en", "zh")),
+    data_dir=str(root / "espeak-ng-data"),
+    dict_dir=str(root / "dict"),
+    lang="zh",
+)
+tts = so.OfflineTts(so.OfflineTtsConfig(
+    model=so.OfflineTtsModelConfig(kokoro=voice, num_threads=4),
+    rule_fsts=",".join(str(root / f"{name}-zh.fst") for name in ("date", "number", "phone")),
+))
+line = tts.generate("我们先看看这道题。", sid=47, speed=0.96)
+sf.write("dialogue.wav", line.samples, line.sample_rate)
+```
 
 Measure each final WAV before assigning subtitle durations and camera beats. Time the animation from the trimmed and adjusted audio, including any silence intended as part of the performance. For an initial mouth animation, compute an amplitude envelope from the final line at about 50 Hz, smooth it, and sample it at export time using the speaker and line offset. This drives mouth opening. Use phoneme timings and mouth shapes if the brief calls for precise articulation.
 

@@ -1,9 +1,9 @@
-import { spawn } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { constants, createWriteStream } from 'node:fs';
-import { copyFile, mkdtemp, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { promisify } from 'node:util';
+import { createWriteStream } from 'node:fs';
+import { link, lstat, mkdtemp, rm } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import puppeteer from 'puppeteer-core';
@@ -25,6 +25,26 @@ async function runFfmpeg(args, frames) {
   }
 }
 
+async function verifyExport(path, { width, height, frames, fps }, hasAudio) {
+  const { stdout } = await promisify(execFile)('ffprobe', [
+    '-v', 'error', '-show_entries',
+    'stream=codec_type,codec_name,width,height,avg_frame_rate,nb_frames,duration',
+    '-of', 'json', path,
+  ]);
+  const streams = JSON.parse(stdout).streams;
+  const video = streams.find(stream => stream.codec_type === 'video');
+  const [numerator, denominator] = (video?.avg_frame_rate ?? '0/1').split('/').map(Number);
+  if (video?.codec_name !== 'h264' || video.width !== width || video.height !== height ||
+      Number(video.nb_frames) !== frames || numerator / denominator !== fps ||
+      !(Math.abs(Number(video.duration) - frames / fps) < 1e-4)) {
+    throw new Error('Exported video does not match the frame count, dimensions, or timing of the scene.');
+  }
+  const audio = streams.find(stream => stream.codec_type === 'audio');
+  if (Boolean(audio) !== hasAudio || (audio && audio.codec_name !== 'aac')) {
+    throw new Error('Exported audio does not match the requested mix.');
+  }
+}
+
 async function* capturePage(page, { fps, frames }) {
   for (let i = 0; i < frames; i++) {
     await page.evaluate(t => window.film.renderAt(t), i / fps);
@@ -42,14 +62,23 @@ async function render(url, output, audio) {
     throw new Error('VIDEO_CAPTURE must be screenshots or webcodecs.');
   }
 
-  const scratch = await mkdtemp(join(tmpdir(), 'procedural-3d-video-'));
+  const destination = resolve(output);
+  const existing = await lstat(destination).catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    return undefined;
+  });
+  if (existing) throw new Error(`Output already exists: ${destination}`);
+
+  const scratch = await mkdtemp(join(dirname(destination), '.hwsp-render-'));
   let browser;
   try {
     browser = await puppeteer.launch({ executablePath, headless: true });
     const page = await browser.newPage();
-    page.on('pageerror', error => console.error(error));
+    let pageError;
+    page.on('pageerror', error => { pageError ??= error; });
     const response = await page.goto(url, { waitUntil: 'load' });
     if (!response?.ok()) throw new Error(`Could not load the scene page: ${url}`);
+    if (pageError) throw pageError;
     await page.waitForFunction(() => typeof window.film?.renderAt === 'function');
     const spec = await page.evaluate(async () => {
       await window.film.ready;
@@ -82,8 +111,10 @@ async function render(url, output, audio) {
         ...mux, '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', temporaryOutput,
       ], capturePage(page, spec));
     }
-    await copyFile(temporaryOutput, output, constants.COPYFILE_EXCL);
-    console.log(resolve(output));
+    if (pageError) throw pageError;
+    await verifyExport(temporaryOutput, spec, Boolean(audio));
+    await link(temporaryOutput, destination);
+    console.log(destination);
   } finally {
     try {
       await browser?.close();

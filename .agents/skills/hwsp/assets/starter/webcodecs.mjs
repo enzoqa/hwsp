@@ -36,6 +36,9 @@ export async function* captureCanvas(page, { width, height, fps, frames }) {
     encoder.configure(config);
     window.encodeFilmFrames = async (first, end) => {
       for (let i = first; i < end; i++) {
+        while (encoder.encodeQueueSize >= 8 && !error) {
+          await new Promise(resolve => setTimeout(resolve, 5));
+        }
         if (error) throw error;
         await window.film.renderAt(i / fps);
         const frame = new VideoFrame(canvas, {

@@ -1,9 +1,11 @@
 ---
-name: procedural-3d-video
+name: hwsp
 description: Build editable 3D animated shorts and staged 3D scenes in a browser, then deliver a rendered video. Use when the user wants reusable characters, controllable camera and performance timing, or the Three.js/WebGL approach to making an animated film from a brief. 适用于用代码做可修改的 3D 动画短片、同一角色的多镜头表演，以及逐帧导出成片。
 ---
 
-# Procedural 3D video
+# HWSP — procedural 3D video
+
+Use this workflow when the user explicitly requests HWSP, for example “用 hwsp 的 skill” or `$hwsp`.
 
 Build the sets, characters, lighting and camera as browser-rendered 3D scenes. Give the scene a time-based render function so specific poses, cuts and pauses can be revised and rendered again. A request for a finished video calls for an actual video file.
 
