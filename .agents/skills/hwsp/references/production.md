@@ -48,8 +48,11 @@ For live preview, advance the same function from a playback clock. Pause that cl
 
 ## Stage and animate scenes
 
+- For the HWSP look, stage stylized 3D cartoon characters in modeled sets with visible depth, soft lighting and shadows. Use consistent character proportions, rounded shapes and readable expressions. Keep props, hands and eyelines grounded in the 3D scene. The starter demonstrates rendering and timing. Use a character-and-set preview at the delivery crop to judge the film's actual look, matching a previous film when the user names one as a reference.
 - Keep character geometry, costume, face and reusable control values in one rig. Define poses by beat and interpolate between them. When a hand holds a pencil or a sheet, animate the prop with the grip or use a shared pose calculation for both.
 - Separate the boundary between shots from the movement within each shot. Keep changes in body position, props and wardrobe consistent across the cut unless the story jumps in time. Tune face and shoulder poses at the actual camera angle.
+- When the story enters a character's thoughts, memory or imagination, tie the entry to a visible or audible cue in the current scene. A push toward the character with classroom ambience fading into the imagined space can establish the shift. Bring viewers back through a cue they already recognize, such as the test broadcast or the unfinished page. Review the two cuts in sequence with sound and check that the change of setting reads on first viewing. Time any English text or translation to the intended reveal.
+- Show the cause of a character's decision in a preceding beat. For example, show the student exhausted after finishing homework before they choose a smaller review task, then show them trying it. Keep any voiceover aligned with what the scene establishes.
 - For a readable object such as an exam score or message, draw typography on a local canvas texture or an HTML overlay. Check the text, camera crop, focus and occlusion at the first relevant frame, mid-shot and the cut out. A fixed asset or pose that looks right in isolation may disappear behind a moving arm.
 - If a large set renders slowly, profile a heavy shot. Batch static opaque scenery that shares materials and shadow settings. Keep moving props, character controls and transparent overlays separate so batching preserves the shot.
 - Give quiet reactions an intended beginning and end. Use a change of gaze or breathing, then hold long enough to register. Export a representative exchange or reaction before committing to a long render.
@@ -96,3 +99,5 @@ ffmpeg -hide_banner -i sample.mp4 -map 0:a:0 -af ebur128=peak=true -f null -
 ```
 
 Run the last command when the film has audio. Decode and inspect frames from the final MP4, particularly the opening, changed shots, key lines and the last beat. For an output with sound, listen to dialogue, pauses and effects against picture when possible, and report if only technical checks were performed. The example clip is silent unless you pass an audio file.
+
+For an educational story, cross-check the exported problem, clues, answers, formulas or examples against what viewers hear and can read. When asked for Douyin copy, use the final cut as the source. Summarize the character's situation, what goes wrong and the learning issue the plot illustrates. Follow the user's limits on promotion and calls to action.
