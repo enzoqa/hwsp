@@ -1,5 +1,13 @@
 # Browser-rendered 3D short
 
+## Opening and pacing
+
+- Start inside the action. Use the first frame to identify the situation through a prop, setting or short label. Let the first line surface a specific question, difficulty or surprising contrast. Skip greetings, opening logos, establishing silence and music-only lead-ins. Play any opening cue under the line.
+- For example, show “普通话考试 · 命题说话” and the topic on the test screen while asking “这道题，你能说满三分钟吗？” If the script fixes the first line, start that line over the test screen. Keep the context legible as the scene continues. Avoid inserting a separate question card or adding a shot.
+- Check the first three seconds from a new viewer's perspective. Can they tell what the character is doing and why to keep watching without reading the post? If the hook only works in the caption, move the necessary detail into the scene.
+- For Mandarin Douyin shorts, default to synchronized Simplified Chinese captions for all speech. At 1080×1920, start with 56–64 px bold white type with a dark outline, up to two lines. Break at natural phrases and leave the right and bottom interaction areas clear.
+- When optimizing a long brief, keep one central problem, the moment the character understands it, and a concrete attempt at doing something differently. Cut repeated exposition, extra backstory and duplicated advice first. Time a read-through with natural pauses. Preserve meaningful hesitation, humor and the outcome. Let a flexible cut run slightly longer or finish early instead of speeding up voices or padding the ending.
+
 ## Start a project and render the sample
 
 The starter has a two-second vertical Three.js scene, a small character with a moving gaze, and a frame exporter. It needs Node.js 22.12 or newer, Chrome or Chromium, Python 3 for the preview server, and FFmpeg plus ffprobe on PATH. Use an installed browser compatible with the Puppeteer version.
@@ -86,6 +94,8 @@ line = tts.generate("我们先看看这道题。", sid=47, speed=0.96)
 sf.write("dialogue.wav", line.samples, line.sample_rate)
 ```
 
+Audition each voice against the character and keep the speaker, voice, mouth controls and captions linked by line. Trim excess leading silence in the first recording without clipping the initial consonant. Count both the timeline offset and any remaining silence. If the first word is late, move the line, lip motion, captions and reactions together. Lower music or effects that mask the first word.
+
 Measure each final WAV before assigning subtitle durations and camera beats. Time the animation from the trimmed and adjusted audio, including any silence intended as part of the performance. For an initial mouth animation, compute an amplitude envelope from the final line at about 50 Hz, smooth it, and sample it at export time using the speaker and line offset. This drives mouth opening. Use phoneme timings and mouth shapes if the brief calls for precise articulation.
 
 Mix dialogue, room ambience, foley and music at the same sample rate, preferably 48 kHz. Match paper and utensil sounds to the visible contact. Leave space around the important lines and check the rendered audio as well as the source mix.
@@ -98,6 +108,20 @@ ffmpeg -v error -xerror -i sample.mp4 -f null -
 ffmpeg -hide_banner -i sample.mp4 -map 0:a:0 -af ebur128=peak=true -f null -
 ```
 
-Run the last command when the film has audio. Decode and inspect frames from the final MP4, particularly the opening, changed shots, key lines and the last beat. For an output with sound, listen to dialogue, pauses and effects against picture when possible, and report if only technical checks were performed. The example clip is silent unless you pass an audio file.
+Run the last command for films with audio. Check dimensions, frame count, duration and audio streams against the plan. The starter sample is silent unless you supply audio.
 
-For an educational story, cross-check the exported problem, clues, answers, formulas or examples against what viewers hear and can read. When asked for Douyin copy, use the final cut as the source. Summarize the character's situation, what goes wrong and the learning issue the plot illustrates. Follow the user's limits on promotion and calls to action.
+Replay the final MP4 from zero. Check when the first meaningful word actually becomes audible. An early subtitle, breath, chime or music onset cannot establish this. For a timed check with a clean first-line recording, run [check_opening.py](../scripts/check_opening.py) with FFmpeg and NumPy in the audio environment. Pass the isolated line at its final speed and pitch. The script estimates its position in the first six seconds of the mix by waveform matching. Confirm by ear, especially for breaths, masked speech or an inconclusive match. If the opening misses the target, fix the timing and recheck unless the brief calls for the delay.
+
+```sh
+python3 "$HWSP_DIR/scripts/check_opening.py" sample.mp4 voice/first-line.wav
+```
+
+Set `HWSP_DIR` to the folder containing this skill's `SKILL.md`. Exit codes are 0 for an estimated onset within 0.3 s, 1 for a later match and 2 for an inconclusive check. Without an isolated line, check the dialogue track and listen against the picture directly.
+
+Review the entire exported sequence with sound. Inspect close-ups and moving shots at delivery resolution for soft faces, warped collars or hands, clipping and broken glyphs. Check every speaker change, visible lip movement, pauses, transition and final beat. Verify that dialogue and narration captions match the audio and stay clear of faces, key props and the platform controls. When a defect recurs, correct the shared rig, camera, typography or speaker mapping and revisit every affected shot. If review was limited to samples or technical checks, state that scope.
+
+For an educational story, cross-check the exported problem, clues, answers, formulas or examples against what viewers hear and can read.
+
+## Douyin publishing copy
+
+Keep publishing material out of dialogue, shots, end cards and runtime. When asked for a Douyin package, provide the requested fields together in copyable text. Lead the title with a recognizable dilemma or contrast from the final cut. In the Description, explain what happened, why the character got stuck and what they tried. Choose relevant Hashtags. For a pinned comment, offer a practical prompt or a question viewers can answer from experience. Respect limits on promotion and calls to action. After a recut, update any requested copy and its accompanying file to match the latest story.
