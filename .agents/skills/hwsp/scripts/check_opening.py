@@ -9,11 +9,11 @@ import numpy as np
 RATE = 8000
 
 
-def decode(path):
+def decode(path, seconds=6):
     # Preserve an initial audio offset relative to the container start.
     raw = subprocess.check_output([
         "ffmpeg", "-nostdin", "-v", "error", "-copyts", "-start_at_zero",
-        "-i", path, "-map", "0:a:0", "-t", "6", "-ac", "1",
+        "-i", path, "-map", "0:a:0", "-t", str(seconds), "-ac", "1",
         "-af", f"aresample={RATE}:first_pts=0,highpass=f=100",
         "-f", "f32le", "-",
     ])
