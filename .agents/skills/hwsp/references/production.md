@@ -7,7 +7,27 @@
 - Check the first three seconds from a new viewer's perspective. Can they tell what the character is doing and why to keep watching without reading the post? If the hook only works in the caption, move the necessary detail into the scene.
 - For Mandarin Douyin shorts, default to synchronized Simplified Chinese captions for all speech. At 1080×1920, start with 56–64 px bold white type with a dark outline, up to two lines. Break at natural phrases and leave the right and bottom interaction areas clear.
 - Treat a new title and brief as a new film unless the user identifies a prior cut to revise. When asked to optimize the prompt and make the film, deliver both. Keep the revised prompt consistent with the actual shots, lines and timing.
-- Before optimizing, separate the user's spoken lines from prop text, screen prompts, choices and publishing copy. Save the required lines in order with their speakers. Check against this source throughout production. For a fixed script, save time by staging action during speech and removing duplicate setup. For a flexible script, trim repeated explanations first. Preserve the cause of the decision, a concrete attempt and the result. Time a natural read-through including reactions and reading time. Let an approximate one-minute target flex. If hard limits conflict with locked dialogue, flag the conflict before changing words or speed.
+- Before optimizing, separate the user's spoken lines from prop text, screen prompts, choices and publishing copy. Save the required lines in order with their speakers. Check against this source throughout production. For a fixed script, save time by staging action during speech and removing duplicate setup. For a flexible script, trim repeated explanations first. Preserve the cause of the decision, a concrete attempt and the result. Time a natural read-through including reactions and reading time. Let approximate timing flex to fit the performance. Keep listening, thinking and practice time intact for exercises. If hard limits conflict with locked dialogue, flag the conflict before changing words or speed.
+
+## Douyin sketches
+
+For an open brief, plan one conflict a newcomer can follow and one surprise that resolves it. In a series, reuse the characters’ motives, mannerisms and relationship. Make each episode understandable on its own. Vary who wins and how. For a learning topic, choose one accurate expression or idea that changes what a character does. Let the consequence explain it.
+
+Work backward from the reveal. What does the viewer expect, which earlier detail makes the surprise believable, and what can the camera show without giving it away? Use this timing as a starting point. Several beats can play in a single shot.
+
+| Time | Story and performance | Example · 食堂里的英语赌约 |
+| --- | --- | --- |
+| 0–3 s | Put the stakes in the first line and frame. | 两人在食堂排队，餐盘放在滑轨上。男生说“谁先说中文，谁请客！” |
+| 3–8 s | Start the contest. Plant a clue in the action. | 女生说“Deal!” 男生一看到香菜盆就皱眉，把餐盘挪远了。女生瞥了一眼窗口。 |
+| 8–15 s | Give the first laugh and change who seems ahead. | 男生拿起水果架上的苹果问“What's ‘apple’ in Chinese?” 女生说“Nice try.” 男生默默把苹果放回去。 |
+| 15–23 s | Force a choice that exposes a weakness. | 女生说“Two lunches, please.” 阿姨舀起一大勺香菜。男生脱口而出“我不吃香菜！” |
+| 23–28 s | Settle the opening question visibly. | 女生指指收款码。男生掏手机，阿姨把香菜原样倒回去。 |
+| 28–30 s | Land a short second surprise if earned. Cut on the reaction. | 女生说“谢谢妈。”男生猛抬头，手机停在半空。切出。 |
+
+- Give each exchange a new consequence, clue or change of expression. If the middle stalls, remove the repeated setup or combine it with an action. Keep a natural pause for the audience to notice the mistake. Avoid speeding up speech or adding empty cuts to meet a time mark.
+- Preview at phone size with sound. At three seconds, can a new viewer say what is at stake? Midway, what outcome would they predict? At the end, can they see what changed and why? Check the reveal frame by frame for spoilers in captions, translations and props. Keep the final syllable and reaction readable. If the first reversal already lands, end there.
+- By default, omit the teacher recap, follow request and audience question after the joke. Keep any requested closing lines or interaction. For a longer continuous story, preserve its arc and use smaller turns where the action slows.
+- When the user provides retention data, match drop-offs to the actual dialogue and frames. Test one change at a time across comparable cuts and compare completion and replay where available. Treat the timing as a creative target, never a performance guarantee.
 
 ## Interactive endings
 
@@ -109,7 +129,7 @@ Measure each final WAV before assigning subtitle durations and camera beats. Tim
 
 Mix dialogue, room ambience, foley and music at the same sample rate, preferably 48 kHz. Match paper and utensil sounds to the visible contact. Leave space around the important lines and check the rendered audio as well as the source mix.
 
-For Douyin stories, use original instrumental music that follows the scene's emotional changes and synchronized everyday sounds. Keep the final question in the same acoustic space as the preceding dialogue.
+For Douyin stories, use original instrumental music that follows the scene's emotional changes and synchronized everyday sounds. Keep the final line in the same acoustic space as the preceding dialogue.
 
 ## Verify the deliverable
 
@@ -153,9 +173,11 @@ After checking the film, remove confirmed disposable render intermediates create
 
 Keep publishing material out of dialogue, shots, end cards and runtime. For “我要发抖音”, put four separately copyable fields in the reply, even when providing a file. Honor narrower requests. Prepare copy only unless the user explicitly requests publishing.
 
+For sketches, tease the stakes in the title and Description without revealing the punchline. If the film ends on a reaction, the pinned comment can ask what the viewer would have done.
+
 - **发布标题** — Lead with a recognizable dilemma or contrast from the latest cut.
 - **Description** — Explain what happened, why the character got stuck and what they tried. Use the audience's own terms naturally.
 - **Hashtags** — Choose tags specific to the audience, topic and difficulty.
-- **置顶评论** — Follow the film's actual question and option order. Invite a concrete experience or difficulty without requiring personal information, withholding the solution or promising an outcome.
+- **置顶评论** — Follow the film's actual question and option order when present. Invite a concrete experience or difficulty without requiring personal information, withholding the solution or promising an outcome.
 
 Respect limits on promotion and calls to action. After a recut, update requested copy and its accompanying file to match the latest story.
