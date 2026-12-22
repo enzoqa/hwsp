@@ -5,7 +5,7 @@
 - Start inside the action. Use the first frame to identify the situation through a prop, setting or short label. Let the first line surface a specific question, difficulty or surprising contrast. Skip greetings, opening logos, establishing silence and music-only lead-ins. Play any opening cue under the line.
 - For example, show “普通话考试 · 命题说话” and the topic on the test screen while asking “这道题，你能说满三分钟吗？” If the script fixes the first line, start that line over the test screen. Keep the context legible as the scene continues. Avoid inserting a separate question card or adding a shot.
 - Check the first three seconds from a new viewer's perspective. Can they tell what the character is doing and why to keep watching without reading the post? If the hook only works in the caption, move the necessary detail into the scene.
-- For Mandarin Douyin shorts, default to synchronized Simplified Chinese captions for all speech. At 1080×1920, start with 56–64 px bold white type with a dark outline, up to two lines. Break at natural phrases and leave the right and bottom interaction areas clear.
+- For Mandarin Douyin shorts, default to synchronized Simplified Chinese captions for all speech, subject to planned listening exercises below. At 1080×1920, start with 56–64 px bold white type with a dark outline, up to two lines. Break at natural phrases and leave the right and bottom interaction areas clear.
 - Treat a new title and brief as a new film unless the user identifies a prior cut to revise. When asked to optimize the prompt and make the film, deliver both. Keep the revised prompt consistent with the actual shots, lines and timing.
 - Before optimizing, separate the user's spoken lines from prop text, screen prompts, choices and publishing copy. Save the required lines in order with their speakers. Check against this source throughout production. For a fixed script, save time by staging action during speech and removing duplicate setup. For a flexible script, trim repeated explanations first. Preserve the cause of the decision, a concrete attempt and the result. Time a natural read-through including reactions and reading time. Let approximate timing flex to fit the performance. Keep listening, thinking and practice time intact for exercises. If hard limits conflict with locked dialogue, flag the conflict before changing words or speed.
 
@@ -29,13 +29,21 @@ Work backward from the reveal. What does the viewer expect, which earlier detail
 - By default, omit the teacher recap, follow request and audience question after the joke. Keep any requested closing lines or interaction. For a longer continuous story, preserve its arc and use smaller turns where the action slows.
 - When the user provides retention data, match drop-offs to the actual dialogue and frames. Test one change at a time across comparable cuts and compare completion and replay where available. Treat the timing as a creative target, never a performance guarantee.
 
+## Emotional stories and learning exercises
+
+- For a quiet family or campus story, open on the action that raises a question. A child erases a correct answer as footsteps approach. Show the correct answer, the approaching parent and the erasing in a readable sequence. Let viewers wonder why. When an opening depends on silence or a cue, preserve it and bring speech in as soon as the action allows.
+- Track the same prop and its changing state across shots. For example, the child reaches for the same eraser again, sees a badminton racket and lets go. Compare the two shots for continuity and make the change legible without narration. Keep the hand, object and reaction in view. Lower music around the decisive sound.
+- Use a fading smile, a folded test paper or a pause in a familiar routine to show disappointment. Give both sides believable motives. Avoid caricaturing a parent, assigning one cause to every child's behavior or promising a future result. End on a small action that shows what changed. Preserve an unresolved feeling when the script calls for it. Skip the extra pep talk, exaggerated crying and invented success scene.
+- For listening, pronunciation or reasoning challenges, mark exactly when the learner gets each clue. Keep the first blind listen free of transcript, translation and answer labels. Check subtitles, prop text, colors and any exported subtitle track for early clues. Show accurate bilingual captions when requested at the reveal. Use natural, distinct recordings, lower music during examples and replay the same sample where comparison depends on it. Never simulate difficulty with distortion. Check the actual sounds and the reveal order in the export.
+
 ## Interactive endings
 
 - Resolve the current problem on screen before inviting discussion. Let the last action lead to a question about a specific difficulty the viewer might share. Keep a scripted noninteractive ending intact.
-- Use an existing audience-directed line once. A character wondering aloud about their own work can still leave the viewer's question unspoken. If the only audience question is screen text and wording is flexible, give it to the character as dialogue. For locked lines, follow the user's latest direction. Preserve explicit text-only or no-extra-dialogue instructions unless the user requests that question aloud. Keep any newly authorized line in the dialogue list, captions and revised prompt.
+- Use an existing audience-directed line once. If the brief calls for a character to ask viewers, a private reflection or a silent look at the lens leaves that question unspoken. When wording is flexible, let the character voice the question. Keep any newly authorized line in the dialogue list, captions and revised prompt.
+- For a question specified as simultaneous text over a final action, keep the scripted last line and overlay the question while the action continues. Leave enough reading time within the shot. Avoid an extra spoken line, freeze, separate end card or longer tail. Keep prompts labeled “仅用于发布” entirely outside the film. Follow any later request to speak the question.
 - Carry the preceding emotion into the question. Let the character look up from their work, meet the camera and ask as if speaking to a nearby classmate. Use relaxed brows, a small breath and a soft finish. Avoid a sudden grin, louder delivery, exaggerated pitch lift or a long silent stare. For example, “自学申论，大家最希望有人帮你解决什么？” should sound curious and gentle. If the tone feels forceful, compare alternate takes in context. Lowering volume alone leaves the intonation unchanged.
 - Use the spoken question as its own synchronized subtitle. Show supplied choices or reply cues near the question without duplicating the same text or reading every option aloud. Leave enough time to read all choices on a phone as the character continues a natural reaction. Keep music below the final words. End in the scene without a second prompt, a recap or a demand for engagement.
-- Replay from the preceding exchange through the final frame. With the screen hidden, can the listener hear the complete question, who it addresses and a natural change of addressee? With sound off, can the viewer read the question and choices without losing the face or the work being discussed? Check the revised take against both tests.
+- Replay from the preceding exchange through the final frame. For a spoken question, listen with the screen hidden for a complete sentence and a natural change of addressee. With sound off, can the viewer read the prompt and any choices without losing the face, action or work being discussed?
 
 ## Start a project and render the sample
 
@@ -169,11 +177,26 @@ For an educational story, cross-check the exported problem, clues, answers, form
 
 After checking the film, remove confirmed disposable render intermediates created for this project, such as regenerable frame sequences. Preserve master exports, reusable project files, source audio and artwork, environments, models and weights. Leave shared or uncertain files alone.
 
+## Douyin covers
+
+When requested, deliver the specified orientations as separate images next to the final MP4. For “横竖两版”, compose **landscape 4:3** (e.g. 1440×1080) and **portrait 3:4** (e.g. 1080×1440). These are working defaults based on the user's previews. Honor any different requested ratio. Keep the video's own aspect ratio unchanged.
+
+1. Inspect frames from the latest cut and any supplied cover. Choose one expressive moment, one essential prop and a short, high-contrast headline that raises the story's question without spoiling it. Preserve specified wording exactly. Match faces, wardrobe, lighting and the visual style across versions.
+2. Compose each orientation independently. For a 16:9 source going to 4:3, pull back, extend the setting and reposition the headline and figures. Avoid stretching, side clipping or conspicuous filler bars. Aim to reserve the outer 10% on each edge for expendable background. Keep every headline glyph, required figure, hand and key prop inside the safe area. Leave clean space between type and faces.
+3. Check the exported files with [check_covers.py](../scripts/check_covers.py). From the project directory, set `HWSP_DIR` to the skill folder and pass only the default orientations requested.
+
+```sh
+python3 "$HWSP_DIR/scripts/check_covers.py" --landscape 横版封面.png --portrait 竖版封面.png
+```
+
+4. The tool checks pixel dimensions and reports suggested margins. Inspect each image at full size and as a small feed thumbnail in the target ratio. Read the headline character by character, check any numbers on props and verify that the expression, headline and intended extent of each figure survive the preview. Recompose if any fail. Distinguish local checks from an actual platform preview.
+5. Preserve prior covers. Use descriptive new filenames such as `片名-横版封面-4比3.png` and `片名-竖版封面-3比4.png`. Return a labeled link with the full local path for each. A cover-only revision leaves the film and its other assets untouched.
+
 ## Douyin publishing copy
 
 Keep publishing material out of dialogue, shots, end cards and runtime. For “我要发抖音”, put four separately copyable fields in the reply, even when providing a file. Honor narrower requests. Prepare copy only unless the user explicitly requests publishing.
 
-For sketches, tease the stakes in the title and Description without revealing the punchline. If the film ends on a reaction, the pinned comment can ask what the viewer would have done.
+For sketches, tease the stakes in the title and Description without revealing the punchline. For emotional stories, anchor the copy in a telling action or line. Let the title add context to the cover. Invite a specific memory in the pinned comment without asking viewers to take sides.
 
 - **发布标题** — Lead with a recognizable dilemma or contrast from the latest cut.
 - **Description** — Explain what happened, why the character got stuck and what they tried. Use the audience's own terms naturally.
