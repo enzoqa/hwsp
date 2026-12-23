@@ -11,6 +11,8 @@ Build the sets, characters, lighting and camera as browser-rendered 3D scenes. W
 
 **Open on speech for voiced shorts.** Start the first meaningful line as close to frame one as practical. Aim for the first intelligible syllable within 0.3 s. Establish the situation visually while the character speaks. Check the opening with sound before rendering and in the final MP4. Respect explicit silent openings, fixed timing and silent films.
 
+**Show the opening question over the action.** For Douyin stories, default to [one short question at the top of the frame](references/production.md#opening-question). Show it fully from frame one, hold it in place across cuts and fade it out by about 5–6 seconds. Keep the scene moving and dialogue captions below. Leave the question unvoiced. Honor requests for a clean frame and protect blind exercises from spoilers.
+
 **Keep scripted dialogue intact.** When optimizing a prompt, preserve specified lines, speakers and order unless the user authorizes rewriting them. Tighten staging and redundant action first. For dialogue-led educational stories, let characters demonstrate the method through conversation and action. Respect bans on narration, added lines and closing summaries.
 
 **Fit the form to the brief.** For open-ended Douyin shorts, default to [one self-contained sketch](references/production.md#douyin-sketches) at natural speed (usually 25–35 s). Let a conflict lead to a laugh and a reversal. For “一分钟左右”, plan one continuous story near a minute. Follow the requested genre and ending. For [emotional stories and learning exercises](references/production.md#emotional-stories-and-learning-exercises), preserve the reveal, reaction and practice time.

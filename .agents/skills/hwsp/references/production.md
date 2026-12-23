@@ -3,11 +3,26 @@
 ## Opening and pacing
 
 - Start inside the action. Use the first frame to identify the situation through a prop, setting or short label. Let the first line surface a specific question, difficulty or surprising contrast. Skip greetings, opening logos, establishing silence and music-only lead-ins. Play any opening cue under the line.
-- For example, show “普通话考试 · 命题说话” and the topic on the test screen while asking “这道题，你能说满三分钟吗？” If the script fixes the first line, start that line over the test screen. Keep the context legible as the scene continues. Avoid inserting a separate question card or adding a shot.
 - Check the first three seconds from a new viewer's perspective. Can they tell what the character is doing and why to keep watching without reading the post? If the hook only works in the caption, move the necessary detail into the scene.
 - For Mandarin Douyin shorts, default to synchronized Simplified Chinese captions for all speech, subject to planned listening exercises below. At 1080×1920, start with 56–64 px bold white type with a dark outline, up to two lines. Break at natural phrases and leave the right and bottom interaction areas clear.
 - Treat a new title and brief as a new film unless the user identifies a prior cut to revise. When asked to optimize the prompt and make the film, deliver both. Keep the revised prompt consistent with the actual shots, lines and timing.
 - Before optimizing, separate the user's spoken lines from prop text, screen prompts, choices and publishing copy. Save the required lines in order with their speakers. Check against this source throughout production. For a fixed script, save time by staging action during speech and removing duplicate setup. For a flexible script, trim repeated explanations first. Preserve the cause of the decision, a concrete attempt and the result. Time a natural read-through including reactions and reading time. Let approximate timing flex to fit the performance. Keep listening, thinking and practice time intact for exercises. If hard limits conflict with locked dialogue, flag the conflict before changing words or speed.
+
+## Opening question
+
+- Write a question the intended viewer recognizes from experience. Pair it with the visible action so it adds a reason to keep watching. For example, as the mother asks “八加七等于多少？”, show “为什么你越着急，孩子越算不出来？” above the exercise. Save the child's explanation and correct answer for the scene. Avoid repeating the first line, announcing the outcome or copying the publishing title.
+- Keep the question separate from the dialogue list, TTS, subtitles and posting copy. Use one or two short lines, bold white type with a dark outline and a yellow phrase or second line for emphasis. Leave room for interface controls. Move competing time or location labels. Keep the middle clear for faces, hands and the task, and the lower caption area clear for speech.
+- Use absolute film time. Start fully visible at zero, keep the same words and position through camera changes, then fade once over the last few tenths of a second. Adjust to reading time and the reveal. Never delay the first action or speech, insert a title card, restart at a cut or extend the film. If the brief specifies an opening overlay, use it once. For blind listening or a puzzle, use a neutral question or omit it if it would give away the answer.
+- Check the opening muted at phone size, then with sound. Inspect frame zero, every cut under the question, the fade and the first clean frame in the exported MP4. Confirm legibility, unobstructed acting and uninterrupted first-line audio. For a title-only revision, preserve the original file, audio, duration and remaining edit. Update the accompanying prompt with the actual words and timing.
+
+For a composited 2D canvas, copy [opening-question.mjs](../assets/starter/opening-question.mjs) with the starter. Call it after drawing each fresh scene frame, including on seeks. The example begins fading at 5.35 s and clears at 5.75 s. For DOM overlays use the same timing and full-page capture.
+
+```js
+import { drawOpeningQuestion } from './opening-question.mjs';
+
+// Inside renderAt(t), using the final canvas context and film time in seconds.
+drawOpeningQuestion(ctx, t, ['为什么你越着急，', '孩子越算不出来？']);
+```
 
 ## Douyin sketches
 
@@ -35,6 +50,8 @@ Work backward from the reveal. What does the viewer expect, which earlier detail
 - Track the same prop and its changing state across shots. For example, the child reaches for the same eraser again, sees a badminton racket and lets go. Compare the two shots for continuity and make the change legible without narration. Keep the hand, object and reaction in view. Lower music around the decisive sound.
 - Use a fading smile, a folded test paper or a pause in a familiar routine to show disappointment. Give both sides believable motives. Avoid caricaturing a parent, assigning one cause to every child's behavior or promising a future result. End on a small action that shows what changed. Preserve an unresolved feeling when the script calls for it. Skip the extra pep talk, exaggerated crying and invented success scene.
 - For listening, pronunciation or reasoning challenges, mark exactly when the learner gets each clue. Keep the first blind listen free of transcript, translation and answer labels. Check subtitles, prop text, colors and any exported subtitle track for early clues. Show accurate bilingual captions when requested at the reveal. Use natural, distinct recordings, lower music during examples and replay the same sample where comparison depends on it. Never simulate difficulty with distortion. Check the actual sounds and the reveal order in the export.
+- For homework stories, show both perspectives through specific actions. A parent glances at work messages, a child grips a pencil and watches the parent's expression. Show the adult changing a concrete behavior, then let the child try a fresh problem. Keep advice inside the exchange. Avoid diagnosing the child or presenting one family's experience as a universal cause.
+- For a worked example, verify the starting groups, each move and the result against the visible drawing and speech. In 8 + 7, regroup exactly two of the seven with the eight, leaving five. In 9 + 6, move one of the six. Keep all 15 dots accounted for in each example. Use a precise graphic overlay if necessary. Check before, during and after the move for lost or duplicated marks and hands covering the evidence. Preserve intentional wrong guesses, timing the guessed number in the subtitles to when it is actually spoken.
 
 ## Interactive endings
 
