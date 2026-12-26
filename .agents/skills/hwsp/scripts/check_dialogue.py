@@ -2,12 +2,14 @@
 
 import argparse
 import json
+import math
 from pathlib import Path
 import subprocess
 
 import numpy as np
 
 from check_opening import RATE, decode
+from check_takes import check_files, read_lines
 
 
 def check_take(mix, take, start):
@@ -17,6 +19,8 @@ def check_take(mix, take, start):
     window = mix[left:offset + len(take) + RATE // 5]
     if not len(take) or len(window) < len(take) or not np.any(take):
         raise ValueError("silent take or missing audio")
+    if not (np.isfinite(take).all() and np.isfinite(window).all()):
+        raise ValueError("invalid audio samples")
     # Cross-correlate the unpadded take over valid positions in the mix window.
     size = len(window)
     corr = np.fft.irfft(np.fft.rfft(window) * np.fft.rfft(take, size).conj(), size)
@@ -33,27 +37,84 @@ def check_take(mix, take, start):
             raise ValueError(f"review mix (correlation {score:.2f}, offset {delay:+.3f} s)")
 
 
-def check(film, project, script):
-    plan = json.loads((project / "plan.json").read_text(encoding="utf-8"))
-    lines = [row.split("|", 2) for row in script.read_text(encoding="utf-8-sig").splitlines()
-             if row.strip()]
-    voices = plan["voices"]
-    if not lines or len(lines) != len(voices):
-        raise ValueError(f"{len(lines)} scripted lines, {len(voices)} planned takes")
-    captions = "".join(c["text"].replace("\n", "") for c in plan["captions"])
-    for (key, role, words), voice in zip(lines, voices):
-        if (key, role) != (voice["key"], voice["role"]) or not words:
-            raise ValueError(f"{key}: check line order, speaker or empty text")
-        if not captions.startswith(words):
-            raise ValueError(f"{key}: captions differ from the source line {words!r}")
-        captions = captions[len(words):]
-    if captions:
+def check_captions(lines, voices, cues, strict=False):
+    """Allow only a Chinese comma omitted at a caption or display-line break."""
+    text = ""
+    boundaries = set()
+    spans = []
+    for cue in cues:
+        first = len(text)
+        for part in cue["text"].splitlines():
+            boundaries.add(len(text))
+            text += part
+        if first == len(text):
+            raise ValueError("empty dialogue caption")
+        spans.append((first, len(text), cue))
+
+    pos = 0
+    omissions = []
+    for (key, _, words), voice in zip(lines, voices):
+        first = pos
+        for i, char in enumerate(words):
+            if text.startswith(char, pos):
+                pos += 1
+            elif (not strict and char == "，" and pos in boundaries
+                  and 0 < i < len(words) - 1 and words[i - 1] != "，"):
+                omissions.append(key)
+            else:
+                raise ValueError(f"{key}: caption mismatch at character {i+1}, "
+                                 f"expected {char!r}, found {text[pos:pos+1]!r}")
+        for left, right, cue in spans:
+            if left >= pos or right <= first:
+                continue
+            if cue.get("key", key) != key:
+                raise ValueError(f"{key}: caption belongs to another line")
+            if "start" in cue and "end" in cue:
+                if not (cue["start"] < cue["end"] and cue["end"] > voice["start"]
+                        and cue["start"] < voice["start"] + voice["length"]):
+                    raise ValueError(f"{key}: caption outside spoken line")
+    if pos != len(text):
         raise ValueError("unexpected extra dialogue captions")
+    return omissions
+
+
+def check(film, project, script, strict=False):
+    plan = json.loads((project / "plan.json").read_text(encoding="utf-8"))
+    lines = read_lines(script)
+    voices = plan["voices"]
+    if not plan.get("captions"):
+        raise ValueError("no planned dialogue captions to compare")
+    if len(lines) != len(voices):
+        raise ValueError(f"{len(lines)} scripted lines, {len(voices)} planned takes")
+    keyed = ["key" in voice for voice in voices]
+    if any(keyed) and not all(keyed):
+        raise ValueError("mixed keyed and unkeyed takes")
+    if not any(keyed):
+        print("No take IDs. Checking script order, roles and numbered audio files.")
+    previous = -1
+    for (key, role, _), voice in zip(lines, voices):
+        if (key, role) != (voice.get("key", key), voice["role"]):
+            raise ValueError(f"{key}: check line order or speaker")
+        start, length = voice["start"], voice["length"]
+        if not (math.isfinite(start) and start >= 0 and start >= previous
+                and math.isfinite(length) and length > 0):
+            raise ValueError(f"{key}: invalid or unordered voice timing")
+        previous = start
+    omissions = check_captions(lines, voices, plan["captions"], strict)
+    if omissions:
+        print(f"Caption breaks omit {len(omissions)} Chinese comma(s) on: "
+              + ", ".join(omissions))
+
+    # Use a single set of final recordings. Never mix in stale raw takes.
+    folder = project / "voice"
+    if not folder.exists():
+        folder = project / "raw"
+        print("Using raw/ recordings. Confirm they are the final takes.")
+    check_files(lines, folder, decode=False)
 
     mix = decode(film, max(v["start"] + v["length"] for v in voices) + 1)
-    for voice in voices:
-        key = voice["key"]
-        take = decode(project / "voice" / f"{key}.wav", voice["length"] + 1)
+    for (key, _, _), voice in zip(lines, voices):
+        take = decode(folder / f"{key}.wav", voice["length"] + 1)
         try:
             check_take(mix, take, voice["start"])
         except ValueError as exc:
@@ -67,8 +128,10 @@ if __name__ == "__main__":
     parser.add_argument("film", type=Path)
     parser.add_argument("project", type=Path)
     parser.add_argument("script", type=Path, help="locked UTF-8 key|role|text file")
+    parser.add_argument("--strict-punctuation", action="store_true",
+                        help="require Chinese commas even at caption breaks")
     args = parser.parse_args()
     try:
-        check(args.film, args.project, args.script)
+        check(args.film, args.project, args.script, args.strict_punctuation)
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f"Dialogue check incomplete: {exc}\n")

@@ -3,7 +3,8 @@
 ## Opening and pacing
 
 - Start inside the action. Use the first frame to identify the situation through a prop, setting or short label. Let the first line surface a specific question, difficulty or surprising contrast. Skip greetings, opening logos, establishing silence and music-only lead-ins. Play any opening cue under the line.
-- Check the first three seconds from a new viewer's perspective. Can they tell what the character is doing and why to keep watching without reading the post? If the hook only works in the caption, move the necessary detail into the scene.
+- For a fast opening, play just the first two seconds. For example, a hand touches a still-dark phone, the door opens and Mom says “又在玩手机！” Sync the accusation, caption and interruption of the music to the action. Keep the dark screen visible so viewers can spot the misunderstanding. Can they tell what the character is doing and why to keep watching without reading the post? If the hook only works in the caption, move the necessary detail into the scene.
+- When “一分钟左右” appears in a template but the detailed brief says “25–35 秒，一分钟是上限”, plan for 25–35 seconds. End as soon as the payoff lands. Measure the actual cut against the target and ceiling separately. If fixed lines need more time, preserve them and report the actual duration.
 - For Mandarin Douyin shorts, default to synchronized Simplified Chinese captions for all speech, subject to planned listening exercises below. At 1080×1920, start with 56–64 px bold white type with a dark outline, up to two lines. Break at natural phrases and leave the right and bottom interaction areas clear.
 - Treat a new title and brief as a new film unless the user identifies a prior cut to revise. When asked to optimize the prompt and make the film, deliver both. Keep the revised prompt consistent with the actual shots, lines and timing.
 - Before optimizing, separate the user's spoken lines from prop text, screen prompts, choices and publishing copy. Save the required lines in order with their speakers. Check against this source throughout production. For a fixed script, save time by staging action during speech and removing duplicate setup. For a flexible script, trim repeated explanations first. Preserve the cause of the decision, a concrete attempt and the result. Time a natural read-through including reactions and reading time. Let approximate timing flex to fit the performance. Keep listening, thinking and practice time intact for exercises. If hard limits conflict with locked dialogue, flag the conflict before changing words or speed.
@@ -24,29 +25,32 @@ import { drawOpeningQuestion } from './opening-question.mjs';
 drawOpeningQuestion(ctx, t, ['为什么你越着急，', '孩子越算不出来？']);
 ```
 
-## Douyin sketches
+## One continuous story
 
-For an open brief, plan one conflict a newcomer can follow and one surprise that resolves it. In a series, reuse the characters’ motives, mannerisms and relationship. Make each episode understandable on its own. Vary who wins and how. For a learning topic, choose one accurate expression or idea that changes what a character does. Let the consequence explain it.
+Start with what a character wants and what makes it hard to act. Choose a concrete detail the camera can follow through the conflict. Use it to surprise the viewer, expose a feeling and show a different choice. A single gesture can do all three. Let the premise decide how much humor, tenderness or explanation it needs. Never require a joke, confession or lesson just to complete a pattern.
 
-Work backward from the reveal. What does the viewer expect, which earlier detail makes the surprise believable, and what can the camera show without giving it away? Use this timing as a starting point. Several beats can play in a single shot.
+**Example · 消失的五支笔** (illustrative rewrite for an open brief)
 
-| Time | Story and performance | Example · 食堂里的英语赌约 |
-| --- | --- | --- |
-| 0–3 s | Put the stakes in the first line and frame. | 两人在食堂排队，餐盘放在滑轨上。男生说“谁先说中文，谁请客！” |
-| 3–8 s | Start the contest. Plant a clue in the action. | 女生说“Deal!” 男生一看到香菜盆就皱眉，把餐盘挪远了。女生瞥了一眼窗口。 |
-| 8–15 s | Give the first laugh and change who seems ahead. | 男生拿起水果架上的苹果问“What's ‘apple’ in Chinese?” 女生说“Nice try.” 男生默默把苹果放回去。 |
-| 15–23 s | Force a choice that exposes a weakness. | 女生说“Two lunches, please.” 阿姨舀起一大勺香菜。男生脱口而出“我不吃香菜！” |
-| 23–28 s | Settle the opening question visibly. | 女生指指收款码。男生掏手机，阿姨把香菜原样倒回去。 |
-| 28–30 s | Land a short second surprise if earned. Cut on the reaction. | 女生说“谢谢妈。”男生猛抬头，手机停在半空。切出。 |
+> “小林的铅笔，报数！” 五支铅笔从五个同学的桌上弹起来，齐声答“到！” 小林刚要跟着笑，同桌又摊开了手。“最后一支也借我呗？” 他攥紧笔，瞄了眼同学们，还是慢慢松开了手。
+>
+> 晚上，妈妈看着空文具盒。小林低下头。“我怕不借，他们就不跟我玩了。” 妈妈把自己手里的笔递给他，又学着同桌的样子摊开手。“咱俩试试。借我支笔？” 小林刚要递过去，又缩了回来。“我这支还要用，你先把上次的还我吧。”
+>
+> 第二天，同桌又摊开了手。小林握着妈妈的笔，也摊开了另一只手。“昨天那支，先还我吧。” 同桌一愣，从笔袋里掏出一支铅笔。那支笔跳到小林手心，立正敬礼。“报告，归队！” 小林忍住笑，低头数了数，抬眼轻声问：“剩下那几支，换你怎么要回来？”
 
-- Give each exchange a new consequence, clue or change of expression. If the middle stalls, remove the repeated setup or combine it with an action. Keep a natural pause for the audience to notice the mistake. Avoid speeding up speech or adding empty cuts to meet a time mark.
-- Preview at phone size with sound. At three seconds, can a new viewer say what is at stake? Midway, what outcome would they predict? At the end, can they see what changed and why? Check the reveal frame by frame for spoilers in captions, translations and props. Keep the final syllable and reaction readable. If the first reversal already lands, end there.
-- By default, omit the teacher recap, follow request and audience question after the joke. Keep any requested closing lines or interaction. For a longer continuous story, preserve its arc and use smaller turns where the action slows.
-- When the user provides retention data, match drop-offs to the actual dialogue and frames. Test one change at a time across comparable cuts and compare completion and replay where available. Treat the timing as a creative target, never a performance guarantee.
+The roll call makes the missing pencils funny and shows how often the child has given in. The repeated open hand connects the pressure, the rehearsal and the real attempt. The returning pencil lets viewers see the result. Keep the joke on the situation and give the child room to speak. Use the example only as a craft reference. Respect locked dialogue and any specified outcome.
 
-## Emotional stories and learning exercises
+- For a short cut, combine the request and the child's hesitation in one shot. For a longer cut, let the other person respond and give the child time to try again. Remove repetition before sacrificing the reason for the choice. Fit any second example or callback inside the action without a separate teaching scene or recap.
+- A quick push-in, comic lettering or a talking prop can draw attention to the key detail. Let the effect clear as the character reacts. A quiet glance may carry the same idea in a sensitive scene. Keep recurring characters recognizable across episodes and vary how each conflict plays out.
+- Check the transition at normal speed. Does the viewer understand why this person hesitates, what they try and why the result matters? If a gag could be dropped into any story, connect it to the decision or cut it. If a tip sounds like a lecture, show someone trying it under the original pressure. If a callback would undercut a sincere ending, finish on the changed behavior or the unresolved feeling.
+- For a surprise, plant a visible clue and check captions, translations and props for spoilers. Give the punchline and reaction room to register before the [closing question](#interactive-endings). Keep it in the same scene without a follow request or a second ending.
 
-- For a quiet family or campus story, open on the action that raises a question. A child erases a correct answer as footsteps approach. Show the correct answer, the approaching parent and the erasing in a readable sequence. Let viewers wonder why. When an opening depends on silence or a cue, preserve it and bring speech in as soon as the action allows.
+### Performance and continuity
+
+Plan the key reaction as a change the viewer can follow. Let the eyes find the surprise, then open the brows and jaw, catch the moving hand and settle into a glance or a tiny recoil. Aim for about 1.3–2 seconds of readable close-up for a major shock, awkward pause or deadpan response (roughly 32–48 frames at 24 fps). Keep the shorter reactions quick. Ease out impact graphics early so the viewer can see the face. Watch at normal speed on a phone-sized preview. If the expression is only clear when paused, extend the performance locally. Keep speech and rhythmic actions at natural speed, shift downstream audio and captions together, and check the cut again.
+
+- A small action can raise the opening question. A child erases a correct answer as footsteps approach. Show the correct answer, the approaching parent and the erasing in a readable sequence. Let viewers wonder why. When an opening depends on silence or a cue, preserve it and bring speech in as soon as the action allows.
+- For a flashback, mark the rewind with a clear sound or picture change. Match framing at the return and replay only enough of the opening to orient the viewer. Check that one bell or door opening still reads as one event. For a later reversal, repeat the gesture and change the result, such as Mom returning with an apple.
+- For a time jump, match the camera angle and track what changes. In the phone example, jump from 19:00 to 20:00 to 21:00 as the child fills pages and slumps. Keep the phone untouched and the door closed until the interruption. Check the order of cause, discovery and reaction, including what the character can see before speaking.
 - Track the same prop and its changing state across shots. For example, the child reaches for the same eraser again, sees a badminton racket and lets go. Compare the two shots for continuity and make the change legible without narration. Keep the hand, object and reaction in view. Lower music around the decisive sound.
 - Use a fading smile, a folded test paper or a pause in a familiar routine to show disappointment. Give both sides believable motives. Avoid caricaturing a parent, assigning one cause to every child's behavior or promising a future result. End on a small action that shows what changed. Preserve an unresolved feeling when the script calls for it. Skip the extra pep talk, exaggerated crying and invented success scene.
 - For listening, pronunciation or reasoning challenges, mark exactly when the learner gets each clue. Keep the first blind listen free of transcript, translation and answer labels. Check subtitles, prop text, colors and any exported subtitle track for early clues. Show accurate bilingual captions when requested at the reveal. Use natural, distinct recordings, lower music during examples and replay the same sample where comparison depends on it. Never simulate difficulty with distortion. Check the actual sounds and the reveal order in the export.
@@ -55,12 +59,13 @@ Work backward from the reveal. What does the viewer expect, which earlier detail
 
 ## Interactive endings
 
-- Resolve the current problem on screen before inviting discussion. Let the last action lead to a question about a specific difficulty the viewer might share. Keep a scripted noninteractive ending intact.
-- Use an existing audience-directed line once. If the brief calls for a character to ask viewers, a private reflection or a silent look at the lens leaves that question unspoken. When wording is flexible, let the character voice the question. Keep any newly authorized line in the dialogue list, captions and revised prompt.
-- For a question specified as simultaneous text over a final action, keep the scripted last line and overlay the question while the action continues. Leave enough reading time within the shot. Avoid an extra spoken line, freeze, separate end card or longer tail. Keep prompts labeled “仅用于发布” entirely outside the film. Follow any later request to speak the question.
+- Plan a comment invitation while scripting each Douyin short, even when the story ends on a laugh. Let the audience see the payoff first. Ask about one concrete choice, a remembered moment or the exact words they would use. A viewer should be able to reply in a few words. Avoid generic “你怎么看？” or “评论区告诉我”, stacked questions, forced engagement and withholding an answer for comments.
+- Use a supplied audience question once. When the ending and dialogue are flexible, let the character ask it aloud and include it in the dialogue list, captions and revised prompt. Keep the invitation in the film even when the post has a pinned comment.
+- For “反转后马上结束”, put the question silently over the reveal if permitted. For example, as the apple comes into view, show “你爸妈也有这个感应器吗？” and cut with the reaction. If the specified cut leaves no reading time, keep the cut and carry the question into the pinned comment.
+- Preserve locked lines. When extra speech is disallowed but overlays are permitted, or the brief says “最后画面同步出现”, show the question over the last action. Keep it clear of the punchline, reaction and subtitles. Fit reading time into the shot without a freeze or extra end card. Honor an exact ending, clean-frame request or explicit ban on interaction. Keep “仅用于发布” material out of the film.
 - Carry the preceding emotion into the question. Let the character look up from their work, meet the camera and ask as if speaking to a nearby classmate. Use relaxed brows, a small breath and a soft finish. Avoid a sudden grin, louder delivery, exaggerated pitch lift or a long silent stare. For example, “自学申论，大家最希望有人帮你解决什么？” should sound curious and gentle. If the tone feels forceful, compare alternate takes in context. Lowering volume alone leaves the intonation unchanged.
 - Use the spoken question as its own synchronized subtitle. Show supplied choices or reply cues near the question without duplicating the same text or reading every option aloud. Leave enough time to read all choices on a phone as the character continues a natural reaction. Keep music below the final words. End in the scene without a second prompt, a recap or a demand for engagement.
-- Replay from the preceding exchange through the final frame. For a spoken question, listen with the screen hidden for a complete sentence and a natural change of addressee. With sound off, can the viewer read the prompt and any choices without losing the face, action or work being discussed?
+- Replay from the preceding exchange through the final frame at normal speed. Where the ending allows interaction, check that the exported film invites a specific reply and gives viewers time to understand it. Listen for an uncut final syllable and a natural change of addressee. With sound off, can viewers read the question and any choices without losing the face, action or work being discussed?
 
 ## Start a project and render the sample
 
@@ -112,6 +117,7 @@ For live preview, advance the same function from a playback clock. Pause that cl
 
 - For the HWSP look, stage stylized 3D cartoon characters in modeled sets with visible depth, soft lighting and shadows. Use consistent character proportions, rounded shapes and readable expressions. Keep props, hands and eyelines grounded in the 3D scene. The starter demonstrates rendering and timing. Use a character-and-set preview at the delivery crop to judge the film's actual look, matching a previous film when the user names one as a reference.
 - Keep character geometry, costume, face and reusable control values in one rig. Define poses by beat and interpolate between them. When a hand holds a pencil or a sheet, animate the prop with the grip or use a shared pose calculation for both.
+- Block each reach as anticipation, contact, weight transfer and release. Lead a turn with the eyes, follow with the head and shoulders, then settle the torso. Shift the center of mass over the planted foot or seat. Let the elbow and wrist follow a curved path and fingers close at contact. Keep the prop anchored until release. At normal speed, check both sides of the handoff for sliding feet, floating hands, sudden resets or identical motion on every syllable.
 - Separate the boundary between shots from the movement within each shot. Keep changes in body position, props and wardrobe consistent across the cut unless the story jumps in time. Tune face and shoulder poses at the actual camera angle.
 - When the story enters a character's thoughts, memory or imagination, tie the entry to a visible or audible cue in the current scene. A push toward the character with classroom ambience fading into the imagined space can establish the shift. Bring viewers back through a cue they already recognize, such as the test broadcast or the unfinished page. Review the two cuts in sequence with sound and check that the change of setting reads on first viewing. Time any English text or translation to the intended reveal.
 - Show the cause of a character's decision in a preceding beat. For example, show the student exhausted after finishing homework before they choose a smaller review task, then show them trying it. Keep any voiceover aligned with what the scene establishes.
@@ -121,34 +127,13 @@ For live preview, advance the same function from a playback clock. Pause that cl
 
 ## Dialogue, ambience and lip motion
 
-For local Mandarin synthesis, Sherpa-ONNX can run Kokoro's multilingual model. Check the installed model package and its documented Chinese speaker IDs. Its files include the model, voice embeddings, token vocabulary, Chinese lexicon and dictionary, and normalization rules. Generate one WAV for each line. Use a supplied recording when the user requests a real performance. Keep a speaker's voice settings consistent across lines.
+- Choose by character age, temperament and scene. Use supplied takes or the user's specified workflow. Default to local Qwen3-TTS for new dialogue. Keep speech local and report missing prerequisites without switching to a cloud provider. Handle music and effects separately.
+- For a new fictional voice, use VoiceDesign to create a short reference. Save the selected WAV and its exact transcript. Use Base with that reference for each line by the same character. On Apple Silicon, check the existing MLX Audio environment and the project's model paths (including FILM_QWEN_MODELS) before downloading anything. Reuse existing references for returning roles.
+- When available, use the local runner at `~/.config/hwsp/voices/speak` with `original-dialogue.txt takes` from the project directory. Read its adjacent `cast.json` and audition the relevant roles. It uses the installed 1.7B Base by default. For a lighter local run select `--model 0.6b`. For an explicitly requested local CosyVoice comparison use `--model cosy` in a separate takes directory and listen for words carried over from the reference. To audition only selected lines use a fresh output directory and `--only 01 02 --seed 47`. Pass a project-specific `--cast cast.json` for other role keys, with each role mapped to an `audio` path relative to the file and its exact `ref_text`. Select the final takes into `voice/` before timing. Release the speech model before rendering on memory-constrained machines.
+- Check reusable voices and the project's casting notes first. A saved label is only a candidate. Compare plausible voices on the same everyday line and an emotional reply, then play the exchange with the other character. Listen without the picture for distinct speakers, natural Mandarin, age fit, breathing, stress, pronunciation and a believable change of emotion. Reject forced pitch shifts, announcer delivery and a borrowed voice that only fits a different role. If listening is unavailable, disclose the gap.
+- Record the selected voice reference, speaking style and pronunciation notes per role in the project. Reuse them for returning characters. Keep one final isolated recording per line. Preview mouth, cheeks, brows and gaze together. Keep listeners responsive without driving their mouths from the speaker's track.
 
-For the [`kokoro-multi-lang-v1_0` model package](https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_0.html) used in this workflow, install `sherpa-onnx` and `soundfile` in a project environment and point this example at the extracted model directory. Check the metadata before reusing a speaker ID with a different model bundle.
-
-```python
-from pathlib import Path
-import sherpa_onnx as so
-import soundfile as sf
-
-root = Path("kokoro-multi-lang-v1_0")
-voice = so.OfflineTtsKokoroModelConfig(
-    model=str(root / "model.onnx"),
-    voices=str(root / "voices.bin"),
-    tokens=str(root / "tokens.txt"),
-    lexicon=",".join(str(root / f"lexicon-{lang}.txt") for lang in ("us-en", "zh")),
-    data_dir=str(root / "espeak-ng-data"),
-    dict_dir=str(root / "dict"),
-    lang="zh",
-)
-tts = so.OfflineTts(so.OfflineTtsConfig(
-    model=so.OfflineTtsModelConfig(kokoro=voice, num_threads=4),
-    rule_fsts=",".join(str(root / f"{name}-zh.fst") for name in ("date", "number", "phone")),
-))
-line = tts.generate("我们先看看这道题。", sid=47, speed=0.96)
-sf.write("dialogue.wav", line.samples, line.sample_rate)
-```
-
-Audition each voice against the character and keep the speaker, voice, mouth controls and captions linked by line. Trim excess leading silence in the first recording without clipping the initial consonant. Count both the timeline offset and any remaining silence. If the first word is late, move the line, lip motion, captions and reactions together. Lower music or effects that mask the first word.
+Link the speaker, voice, mouth controls and captions by line. Trim excess leading silence in the first recording without clipping the initial consonant. Count both the timeline offset and any remaining silence. If the first word is late, move the line, lip motion, captions and reactions together. Lower music or effects that mask the first word.
 
 Measure each final WAV before assigning subtitle durations and camera beats. Time the animation from the trimmed and adjusted audio, including any silence intended as part of the performance. For an initial mouth animation, compute an amplitude envelope from the final line at about 50 Hz, smooth it, and sample it at export time using the speaker and line offset. This drives mouth opening. Use phoneme timings and mouth shapes if the brief calls for precise articulation.
 
@@ -176,19 +161,35 @@ Set `HWSP_DIR` to the folder containing this skill's `SKILL.md`. Exit codes are 
 
 ### Check scripted lines
 
+Before timing shots, run [check_takes.py](../scripts/check_takes.py) with Python 3 and FFmpeg against the original spoken lines and the selected recordings. Give repeated lines separate keys. Keep silent overlays out of this list.
+
+```sh
+python3 -B "$HWSP_DIR/scripts/check_takes.py" original-dialogue.txt voice
+```
+
+For older projects with `line0.wav`, `line1.wav` and so on, pass the folder containing those files and add `--zero-based`. The check lists all missing, undecodable, empty or nearly silent takes with speaker and text. Resolve each issue and rerun before timing. A subtitle, a moving mouth or an audio file containing noise cannot stand in for a spoken line.
+
+Listen to each take against the script, including short replies. Check the speaker, missing or added syllables, names, numbers, contextual readings such as “第二行” (háng), tones and word endings. For local retakes, keep the approved text and role, generate just the affected keys into a fresh directory with a different seed and audition in context. Replace only the selected takes. If a line remains unavailable, identify it by key and speaker and keep the cut labeled as a draft.
+
+For Mandarin dialogue on a Mac, run `python3 ~/.config/hwsp/voices/proofread.py original-dialogue.txt voice` when available. It uses the local Whisper CLI to flag transcript differences for listening. Read the flags even on a successful exit and listen to each flagged word. A matching transcript can miss tone errors and a mismatch can be a transcription error. Keep the approved script unchanged.
+
+Check the actual mix before rendering and the final MP4 after export. Listen for missing words, extra syllables, incorrect tones and clipped endings. After a replacement, remeasure the recording, update captions, mouth motion and downstream cuts, rebuild the mix and verify the new export.
+
 For projects using a dialogue list and timed recordings, run [check_dialogue.py](../scripts/check_dialogue.py) from the project directory with the same audio environment. Save the source list **before** adapting the prompt, including the final audience question if spoken. Update it only for user-approved changes. Comparing two files generated from the same rewrite can miss an unintended edit.
 
 ```sh
+python3 -B "$HWSP_DIR/scripts/check_dialogue.py" mix.wav . original-dialogue.txt
 python3 -B "$HWSP_DIR/scripts/check_dialogue.py" sample.mp4 . original-dialogue.txt
 ```
 
 - The UTF-8 list contains one `key|role|text` per spoken line in performance order, e.g. `10|student|自学申论，大家最希望有人帮你解决什么？`.
-- The project contains final isolated recordings in `voice/<key>.wav` and a `plan.json` with ordered `voices` (string `key`, `role`, `start` and `length` in seconds) and dialogue-only `captions` (each with `text`). Keep line IDs stable across revisions.
-- The check compares speakers and planned caption text to the list, then matches each recording and its tail against the export. Investigate a weak match or timing shift over 80 ms. It cannot judge the actual words inside a recording, vocal tone, visible mouth motion or rendered text. Verify these against the source by watching and listening. For other project layouts use the same checks directly.
+- Save final isolated recordings as `voice/<key>.wav` and a `plan.json` with ordered `voices` (string `key` and `role`, numeric `start` and `length` in seconds) and dialogue-only `captions` (each with `text`). Keep IDs stable. After retiming a reaction, use the final playback timestamps. If comic lettering is drawn directly in the scene, keep a separate transcript of spoken lines for checking. Exclude visual effects and silent titles from dialogue.
+- If all take IDs are absent, the checker uses script order and speaker roles. When `voice/` is absent, it checks the script's numbered WAVs in `raw/`. Confirm these are final recordings. It reports omitted Chinese commas at display breaks inside a line. Add `--strict-punctuation` to require them too. Other text differences need review.
+- Check reported caption timing issues, weak waveform matches or audio shifts over 80 ms. The tool compares planned text and isolated recordings to the mix. Verify actual speech, tone, rendered text and lip sync by watching and listening. Missing references or incompatible timelines leave the automated check incomplete. Report the scope of any direct review.
 
 ### Review the final cut
 
-Review the entire exported sequence with sound. Inspect close-ups and moving shots at delivery resolution for soft faces, warped collars or hands, clipping and broken glyphs. Check every speaker change, visible lip movement, pauses, transition and final beat. Verify that dialogue and narration captions match the audio and stay clear of faces, key props and the platform controls. When a defect recurs, correct the shared rig, camera, typography or speaker mapping and revisit every affected shot. If review was limited to samples or technical checks, state that scope.
+Review the entire exported sequence with sound. Follow the opening detail through the character’s choices. Check that changes in tone make sense at normal speed and that any practical action is clear without the post. Inspect close-ups and moving shots at delivery resolution for soft faces, warped collars or hands, clipping and broken glyphs. Check every speaker change, visible lip movement, pauses, transition and final beat. Verify that dialogue and narration captions match the audio and stay clear of faces, key props and the platform controls. When a defect recurs, correct the shared rig, camera, typography or speaker mapping and revisit every affected shot. If review was limited to samples or technical checks, state that scope.
 
 For an educational story, cross-check the exported problem, clues, answers, formulas or examples against what viewers hear and can read.
 
@@ -196,7 +197,7 @@ After checking the film, remove confirmed disposable render intermediates create
 
 ## Douyin covers
 
-When requested, deliver the specified orientations as separate images next to the final MP4. For “横竖两版”, compose **landscape 4:3** (e.g. 1440×1080) and **portrait 3:4** (e.g. 1080×1440). These are working defaults based on the user's previews. Honor any different requested ratio. Keep the video's own aspect ratio unchanged.
+For “我要发抖音”, “封面” or “横竖两版”, include **landscape 4:3** (e.g. 1440×1080) and **portrait 3:4** (e.g. 1080×1440) as separate images next to the latest MP4. Reuse matching verified covers where available. Honor a specific orientation, ratio or copy-only request. Keep the video's own aspect ratio unchanged.
 
 1. Inspect frames from the latest cut and any supplied cover. Choose one expressive moment, one essential prop and a short, high-contrast headline that raises the story's question without spoiling it. Preserve specified wording exactly. Match faces, wardrobe, lighting and the visual style across versions.
 2. Compose each orientation independently. For a 16:9 source going to 4:3, pull back, extend the setting and reposition the headline and figures. Avoid stretching, side clipping or conspicuous filler bars. Aim to reserve the outer 10% on each edge for expendable background. Keep every headline glyph, required figure, hand and key prop inside the safe area. Leave clean space between type and faces.
@@ -211,13 +212,26 @@ python3 "$HWSP_DIR/scripts/check_covers.py" --landscape 横版封面.png --portr
 
 ## Douyin publishing copy
 
-Keep publishing material out of dialogue, shots, end cards and runtime. For “我要发抖音”, put four separately copyable fields in the reply, even when providing a file. Honor narrower requests. Prepare copy only unless the user explicitly requests publishing.
+Keep publishing material out of dialogue, shots, end cards and runtime. For “我要发抖音”, deliver links to the film and both covers with the four separately copyable fields below in the reply, even when providing a file. Check both images and all four fields against the latest cut. Honor narrower requests. Prepare materials without posting them.
 
-For sketches, tease the stakes in the title and Description without revealing the punchline. For emotional stories, anchor the copy in a telling action or line. Let the title add context to the cover. Invite a specific memory in the pinned comment without asking viewers to take sides.
+Carry the same conflict into the cover, title and Description. Use a telling action or line to suggest the stakes while saving the surprise for the film. Let the title add context to the cover. Invite a specific memory or a response the viewer might try without asking them to take sides.
 
 - **发布标题** — Lead with a recognizable dilemma or contrast from the latest cut.
 - **Description** — Explain what happened, why the character got stuck and what they tried. Use the audience's own terms naturally.
 - **Hashtags** — Choose tags specific to the audience, topic and difficulty.
-- **置顶评论** — Follow the film's actual question and option order when present. Invite a concrete experience or difficulty without requiring personal information, withholding the solution or promising an outcome.
+- **置顶评论** — Continue the same conversation and preserve any option order. Offer a short example reply or a sentence viewers can finish. For the pencil story, try “我先来一句：‘借笔可以，先把上次那支还我呗。’ 换你会怎么开口？” Avoid asking for personal details or promising an outcome.
 
 Respect limits on promotion and calls to action. After a recut, update requested copy and its accompanying file to match the latest story.
+
+## Retention review
+
+Use actual analytics when provided. Compare the same elapsed time after posting, such as the first 24 hours, against a few recent films of similar duration, topic and format on the same account. Keep metric definitions and denominators consistent. Record missing values as unknown. With no analytics, give a test plan and label the creative hypothesis.
+
+| Signal | Inspect in the exported cut | One possible test |
+| --- | --- | --- |
+| Views, first 2 s exits and 5 s retention | First spoken word, visible stakes, competing text | Start the conflict one exchange earlier |
+| Average watch time and completion | Align the largest drop with its shot, line and subtitle | Remove one repeated explanation |
+| Replay and comments | Check whether viewers enjoyed or missed the reveal | Extend only the key reaction |
+| Shares, saves and comments per view | Which line or detail did viewers mention or use? | Change the closing prompt to invite a concrete response |
+
+Report the observed change against the comparison set, a timecoded hypothesis and one change to test in the next comparable cut. A higher completion rate on a shorter film can coincide with fewer seconds watched. Use both, avoid attributing reach to one edit and never guarantee traffic.
